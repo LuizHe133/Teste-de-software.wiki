@@ -1,5 +1,4 @@
-# Regras de Negócio (RdN)
-
+# Regras de Negócio
 > **Foco da Escrita:** Atividade operacional do negócio que o software auxilia.
 
 * **RN1 - Antecedência Mínima para Cancelamento:** O cliente só pode cancelar ou reagendar um procedimento com no mínimo 24 horas de antecedência do horário marcado. Passado esse prazo, o horário é considerado "bloqueado" e o cancelamento só pode ser feito manualmente pela recepção da clínica.
