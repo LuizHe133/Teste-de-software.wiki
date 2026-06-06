@@ -1,4 +1,4 @@
-# Plano de Qualidade (ISO 25010)
+# Plano de Qualidade
 
 Este documento define o Plano de Qualidade para o **Agendex**, estabelecendo os atributos de qualidade de software relevantes com base na norma **ISO 25010**, suas metas quantitativas, métricas de medição e as metodologias de validação aplicadas tanto no âmbito deste projeto académico quanto em um cenário profissional real.
 
