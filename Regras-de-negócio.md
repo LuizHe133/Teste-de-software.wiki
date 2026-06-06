@@ -1,5 +1,4 @@
 # Regras de Negócio
-> **Foco da Escrita:** Atividade operacional do negócio que o software auxilia.
 
 * **RN1 - Antecedência Mínima para Cancelamento:** O cliente só pode cancelar ou reagendar um procedimento com no mínimo 24 horas de antecedência do horário marcado. Passado esse prazo, o horário é considerado "bloqueado" e o cancelamento só pode ser feito manualmente pela recepção da clínica.
 * **RN2 - Conflito de Agenda de Profissionais:** Um profissional de saúde/estética não pode prestar dois atendimentos simultâneos. O horário de trabalho do profissional deve respeitar estritamente sua jornada cadastrada.
