@@ -14,8 +14,3 @@ Este documento consolida as ações de controle de risco baseadas em engenharia 
 | **CT-04** | *Profissional autônomo não entende como configurar seus horários.* | **Usabilidade (UAT)** | Aplicar testes de aceitação monitorados com 5 usuários do público-alvo que possuam baixa afinidade com ferramentas digitais. | 100% dos usuários conseguem parametrizar a grade de horários em menos de 3 minutos guiados exclusivamente pelo *Wizard/Tour* de onboarding. |
 | **CT-05** | *Cancelamento feito pelo cliente não atualiza a agenda do prestador.* | **E2E / Tempo Real** | Simular o cancelamento de uma consulta via API externa e monitorar a interface administrativa do painel do profissional em um navegador ativo. | O componente visual da agenda remove o agendamento em menos de 2 segundos via conexão WebSocket estável, sem necessidade de recarregar a página (F5). |
 | **CT-06** | *Vazamento de dados de agendamento e informações do paciente.* | **Segurança (RBAC)** | Executar scripts automatizados de intrusão tentando acessar rotas de dados sensíveis (médicos/faturamento) utilizando tokens JWT de usuários de nível básico (Recepcionista). | A API bloqueia todas as requisições não autorizadas, retornando estritamente o status `403 Forbidden` e registrando a tentativa inválida nos logs de auditoria. |
-
----
-
-## Política de Execução de Controles
-> ⚠️ **Bloqueio de Pull Requests (PR):** Os testes automatizados vinculados aos IDs **CT-01, CT-02, CT-03, CT-05 e CT-06** são executados obrigatoriamente a cada commit via GitHub Actions. Falhas em qualquer um desses blocos impedem automaticamente o deploy em ambientes de Staging e Produção.
