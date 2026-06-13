@@ -25,11 +25,11 @@ Esta matriz posiciona visualmente os modos de falha identificados na análise FM
 
 Para facilitar o rastreamento entre o gráfico e as ações de engenharia, os riscos foram distribuídos nos seguintes blocos de prioridade:
 
-### 1. Zona Vermelha  (Ação Imediata)
+### Zona Vermelha  (Ação Imediata)
 * **Falha no Envio de Lembretes (S:8, O:4):** Alto impacto (ociosidade da clínica) e ocorrência moderada por depender de APIs externas. 
 * **Lembrete com Dados Incorretos (S:8, O:3):** Gera retrabalho imediato para a recepção e frustração do paciente.
 
-### 2. Zona Amarela  (Atenção e Planejamento)
+### Zona Amarela  (Atenção e Planejamento)
 * **Vazamento de Dados (S:10, O:1):** Embora a ocorrência seja considerada muito baixa devido às travas de segurança iniciais, a severidade jurídica e de imagem é máxima.
 * **Overbooking de Horários (S:9, O:2):** Severidade alta por quebrar a confiança no produto principal (a agenda), mas controlável via travas de banco de dados.
 * **Interface Complexa / Onboarding (S:6, O:5):** Severidade média para o software, mas com altíssima frequência se o público-alvo (médicos/psicólogos autônomos) não tiver afinidade com tecnologia.
@@ -38,5 +38,5 @@ Para facilitar o rastreamento entre o gráfico e as ações de engenharia, os ri
 ---
 
 ## Como interpretar para o desenvolvimento
-1. **Design de UX:** Deve focar em eliminar a falha de *Dificuldade no Onboarding* (mover a linha amarela para a verde).
-2. **Infraestrutura e DevOps:** Devem focar em criar caminhos redundantes para as APIs de envio de mensagens para mover a *Falha no Envio* para a esquerda (reduzir ocorrência).
+**Design de UX:** Deve focar em eliminar a falha de *Dificuldade no Onboarding* (mover a linha amarela para a verde).
+**Infraestrutura e DevOps:** Devem focar em criar caminhos redundantes para as APIs de envio de mensagens para mover a *Falha no Envio* para a esquerda (reduzir ocorrência).
