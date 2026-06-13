@@ -21,8 +21,3 @@ Este documento apresenta o mapeamento de riscos, impactos e ações mitigatória
 | **Sincronização** | Cancelamento feito pelo cliente não atualiza a agenda do prestador. | Profissional fica esperando um cliente que não vai; horário fica bloqueado para novos agendamentos. | **7** | Falha na atualização de estado da aplicação em tempo real (WebSockets/Polling). | **3** | Atualização manual da página (Refresh). | **4** | **84** | Implementar mensageria em tempo real e notificações push na tela do prestador de serviço quando houver alterações. |
 | **Segurança/Privacidade** | Vazamento de dados de agendamento e informações do paciente. | Violação da LGPD; processos jurídicos; destruição da reputação da plataforma. | **10** | Falha de autenticação/autorização nas rotas da API. | **1** | Uso de tokens JWT e criptografia básica. | **6** | **60** | Realizar testes de intrusão (PenTests) periódicos e implementar controle de acesso baseado em funções (RBAC). |
 
----
-
-## Próximos Passos
-1. **Revisão Técnica:** A equipe de desenvolvimento deve priorizar a correção dos itens com **NPR acima de 100**.
-2. **Monitoramento:** Atualizar esta tabela a cada nova *release* majoritária do sistema.
