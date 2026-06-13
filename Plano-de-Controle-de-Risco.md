@@ -25,6 +25,6 @@ Este documento estabelece as ações de controle de qualidade e os testes obriga
 * **Descrição sucinta do teste:** Abrir a tela de agenda do prestador em um navegador e, através de uma sessão separada do cliente (via API), realizar o cancelamento de uma consulta. O teste valida se o evento é transmitido via WebSocket e se a interface do prestador remove o agendamento visualmente em menos de 2 segundos, sem a necessidade de atualizar a página (F5).
 * **Modo de Falha Controlado:** *Cancelamento feito pelo cliente não atualiza a agenda do prestador.*
 
-### 6. Varredura Automatizada de Segurança Baseada em Funções (RBAC Scan)
+### Varredura Automatizada de Segurança Baseada em Funções (RBAC Scan)
 * **Descrição sucinta do teste:** Executar scripts de testes de integração de API utilizando credenciais de um usuário com perfil "Recepcionista". O teste tenta forçar o acesso a rotas protegidas que deveriam ser exclusivas de "Administradores" (como exportação de relatórios financeiros ou logs de acesso). O teste valida se a API bloqueia a requisição imediatamente com o status 403 Forbidden.
 * **Modo de Falha Controlado:** *Vazamento de dados de agendamento e informações do paciente.*
