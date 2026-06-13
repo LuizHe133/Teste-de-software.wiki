@@ -1,6 +1,6 @@
 # Monitoramento: Rastreabilidade
 
-Este documento apresenta a Matriz de Rastreabilidade do sistema Agenda Prática. Ela conecta nossos requisitos de negócio e os modos de falha mapeados no FMEA diretamente aos seus respectivos testes de validação, permitindo acompanhar o estado atual de qualidade do projeto.
+Este documento apresenta a Matriz de Rastreabilidade do sistema Agenda Prática. Ela conecta os requisitos de negócio e os modos de falha mapeados no FMEA diretamente aos seus respectivos testes de validação, permitindo acompanhar o estado atual de qualidade do projeto.
 
 ---
 
