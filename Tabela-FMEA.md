@@ -1,11 +1,28 @@
-### Tabela FMEA
+# Análise de Modo e Efeito de Falha (FMEA) - Agenda Prática
 
-Os índices de Severidade (S), Ocorrência (O) e Detecção (D) utilizam a escala padrão de 1 a 10. O RPN (Número de Prioridade de Risco) é obtido pela multiplicação dos três fatores ($RPN = S \times O \times D$).
+Este documento apresenta o mapeamento de riscos, impactos e ações mitigatórias para o sistema de automatização e otimização de agendamentos e lembretes inteligentes.
 
-| Função do Produto | Modo de Falha | Efeito Potencial da Falha | S | Causa Potencial da Falha | O | Controles Atuais de Projeto | D | RPN | Ações Recomendadas |
+## Legenda de Índices
+* **S (Severidade):** Gravidade do impacto no cliente/sistema (1 a 10)
+* **O (Ocorrência):** Frequência com que a falha pode acontecer (1 a 10)
+* **D (Detecção):** Facilidade de detectar a falha antes que chegue ao usuário final (1 a 10, onde 1 é fácil e 10 é quase impossível)
+* **NPR (Número de Prioridade de Risco):** Resultado da multiplicação $S \times O \times D$. Quanto maior, mais crítica é a ação.
+
+---
+
+## Tabela FMEA
+
+| Função do Sistema | Modo de Falha (O que pode dar errado?) | Efeito da Falha (Qual o impacto?) | S | Causa Potencial (Por que aconteceu?) | O | Controles Atuais (Como prevenimos?) | D | NPR | Ações Recomendadas / Mitigação |
 | :--- | :--- | :--- | :---: | :--- | :---: | :--- | :---: | :---: | :--- |
-| **Estrutura Portante:** Suportar carga nominal de trabalho de 150 kg. | **Ruptura mecânica por fadiga do material.** | Colapso estrutural abrupto, gerando risco de acidente grave e lesão ao usuário. | **9** | Subdimensionamento do raio de concordância em pontos de concentração de tensão mecânica. | **3** | Análise de Elementos Finitos (FEA) estática via software. | **5** | **135** | Realizar ensaio destrutivo de fadiga cíclica em protótipo físico com sobrecarga. |
-| **Isolamento Elétrico:** Evitar fuga de corrente para o chassi externo. | **Degradação prematura da camada dielétrica.** | Choque elétrico no operador ou curto-circuito interno com perda total das placas. | **8** | Especificação de polímero com baixa estabilidade térmica para o ambiente operacional tolerado. | **4** | Revisão teórica de especificações das folhas de dados (*datasheets*) do fornecedor. | **6** | **192** | Implementar teste de rigidez dielétrica (Hi-Pot) sob estresse térmico acelerado. |
-| **Interface de Vedação:** Impedir a entrada de umidade externa (IPX7). | **Perda de elasticidade da junta (deformação permanente).** | Infiltração de água, oxidação de componentes internos e pane funcional do sistema. | **6** | Seleção de elastômero incompatível com as variações de temperatura climática especificadas. | **5** | Simulação digital estática de esmagamento de junta. | **4** | **120** | Ensaio físico de imersão (grau de proteção IP) pós-envelhecimento térmico da junta. |
-| **Armazenamento:** Manter a autonomia nominal da bateria (8 horas). | **Perda acelerada da capacidade de retenção de carga.** | Redução drástica do tempo de operação ativa, causando insatisfação e devoluções. | **5** | Dissipação térmica interna ineficiente devido ao layout compacto das células de íons de lítio. | **5** | Simulação de fluxo térmico por dinâmica de fluidos computacional (CFD). | **4** | **100** | Teste laboratorial de ciclagem contínua de carga/descarga em câmara climática. |
-| **Transmissão de Dados:** Conectar dados sem perda entre placas lógicas. | **Intermitência de sinal nos pinos do conector.** | Falha de software em tempo de execução, perda de comandos e travamento do sistema. | **7** | Força de retenção mecânica do conector inferior ao perfil de vibração intrínseco do produto. | **4** | Análise dimensional teórica de tolerâncias do encaixe das peças. | **5** | **140** | Ensaio de vibração senoidal e randômica acoplado a monitoramento de continuidade elétrica. |
+| **Lembrete Inteligente** | Lembrete de consulta não é enviado ao cliente. | Cliente esquece da consulta; ociosidade do profissional; perda de receita. | **8** | Instabilidade na API de disparos (WhatsApp/SMS) ou falha no CRON job. | **4** | Logs de erro no servidor. | **5** | **160** | Implementar sistema de retentativas (*retry*) e alertas em tempo real (ex: PagerDuty/Slack) para falhas na fila de envios. |
+| **Lembrete Inteligente** | Lembrete é enviado com horário ou data incorreta. | Cliente comparece no horário errado; insatisfação extrema; conflito de agenda. | **8** | Erro de fuso horário (*timezone*) no servidor ou no cadastro do cliente. | **3** | Testes automatizados de formato de data. | **4** | **96** | Normalizar o banco de dados para UTC e tratar o fuso horário no *frontend* com base na localização da clínica. |
+| **Agendamento de Consultas** | Dois clientes conseguem agendar o mesmo horário (Overbooking). | Constrangimento no atendimento; atrasos em cascata na clínica; quebra de confiança. | **9** | Falha de concorrência no banco de dados (falta de trava/lock na tabela). | **2** | Validação simples via código no backend. | **5** | **90** | Implementar transações isoladas no banco de dados (*Database Locks/Transactions*) para garantir exclusividade do horário. |
+| **Interface/Uso** | Profissional autônomo não entende como configurar seus horários disponíveis. | Sistema deixa de ser usado (churn); configuração errada bloqueia agendamentos legítimos. | **6** | Interface complexa, falta de onboarding ou UX ruim. | **5** | Central de ajuda (FAQ) em texto. | **3** | **90** | Criar um assistente passo a passo (*Wizard/Tour guiado*) no primeiro acesso do profissional à plataforma. |
+| **Sincronização** | Cancelamento feito pelo cliente não atualiza a agenda do prestador. | Profissional fica esperando um cliente que não vai; horário fica bloqueado para novos agendamentos. | **7** | Falha na atualização de estado da aplicação em tempo real (WebSockets/Polling). | **3** | Atualização manual da página (Refresh). | **4** | **84** | Implementar mensageria em tempo real e notificações push na tela do prestador de serviço quando houver alterações. |
+| **Segurança/Privacidade** | Vazamento de dados de agendamento e informações do paciente. | Violação da LGPD; processos jurídicos; destruição da reputação da plataforma. | **10** | Falha de autenticação/autorização nas rotas da API. | **1** | Uso de tokens JWT e criptografia básica. | **6** | **60** | Realizar testes de intrusão (PenTests) periódicos e implementar controle de acesso baseado em funções (RBAC). |
+
+---
+
+## Próximos Passos
+1. **Revisão Técnica:** A equipe de desenvolvimento deve priorizar a correção dos itens com **NPR acima de 100**.
+2. **Monitoramento:** Atualizar esta tabela a cada nova *release* majoritária do sistema.
