@@ -1,22 +1,35 @@
-# Requisitos Funcionais (Priorizados)
+[RF1] Configuração de Horários de Atendimento
 
-> **Foco da Escrita:** Comportamento do sistema e seus componentes.
+Descrição: O sistema deve permitir que o prestador de serviço configure seus dias da semana e horários disponíveis para atendimento, incluindo intervalos de almoço e bloqueios de agenda (ex: férias ou recessos).
 
----
+Critérios de Aceitação:
 
-### [RF1] Agendamento de Consultas pelo Cliente
-* **Prioridade:** Alta
-* **Classificação:** Funcional
-* **Referências:** RN2, RN4 | US01
+O sistema não deve permitir que clientes agendem consultas em horários configurados como indisponíveis ou bloqueados.
 
-**Descrição:** O sistema deve permitir que o usuário selecione um profissional, uma data, um horário disponível e confirme a reserva do serviço. O componente de calendário deve atualizar em tempo real para evitar duplicidade.
+[RF2] Cadastro de Serviços e Procedimentos
 
-#### Critério de Aceitação (Gherkin):
-```gherkin
-Cenário: Agendamento realizado com sucesso
-  Dado que o cliente está na tela de agendamento do profissional "Dr. Silva"
-  E selecionou o procedimento "Consulta Geral" para o dia "10/10/2026"
-  Quando o cliente escolher o horário disponível das "14:00" e clicar em "Confirmar"
-  Então o sistema deve registrar o agendamento no banco de dados
-  E deve exibir a mensagem "Agendamento confirmado com sucesso"
-  E deve bloquear o horário das "14:00" às "14:45" (tempo do procedimento + setup) na agenda do Dr. Silva.
+Descrição: O sistema deve permitir o cadastro dos serviços/procedimentos oferecidos, associando a cada um deles um nome, uma descrição, o valor e o tempo de duração estimado.
+
+Critérios de Aceitação:
+
+A duração do procedimento deve ser usada pelo sistema para bloquear o bloco de tempo correto na agenda quando um agendamento for realizado.
+
+[RF-003] Agendamento de Consultas pelo Cliente
+
+Descrição: O sistema deve disponibilizar uma interface para o cliente selecionar o profissional, o procedimento desejado e os horários disponíveis para realizar a marcação.
+
+Critérios de Aceitação:
+
+O sistema deve atualizar a disponibilidade da agenda em tempo real para evitar agendamentos duplicados (overbooking).
+
+O cliente deve receber uma tela de confirmação com o resumo dos dados imediatamente após a finalização.
+
+[RF4] Painel de Controle de Agendamentos do Prestador
+
+Descrição: O sistema deve fornecer uma visão diária, semanal e mensal dos agendamentos para o prestador de serviço.
+
+Critérios de Aceitação:
+
+O prestador deve conseguir remarcar ou cancelar um agendamento diretamente pelo painel.
+
+Cada agendamento deve exibir visualmente o status atual (ex: Confirmado, Aguardando Confirmação, Cancelado, Concluído).
