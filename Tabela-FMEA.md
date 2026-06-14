@@ -1,23 +1,39 @@
-# Análise de Modo e Efeito de Falha (FMEA) - Agenda Prática
+# Tabela FMEA
 
-Este documento apresenta o mapeamento de riscos, impactos e ações mitigatórias para o sistema de automatização e otimização de agendamentos e lembretes inteligentes.
+Este documento apresenta a análise de modos de falha e seus efeitos para o sistema **Agenda Prática**, priorizando os riscos associados à automatização de agendamentos e envio de lembretes inteligentes.
 
-## Legenda de Índices
-* **S (Severidade):** Gravidade do impacto no cliente/sistema (1 a 10)
-* **O (Ocorrência):** Frequência com que a falha pode acontecer (1 a 10)
-* **D (Detecção):** Facilidade de detectar a falha antes que chegue ao usuário final (1 a 10, onde 1 é fácil e 10 é quase impossível)
-* **NPR (Número de Prioridade de Risco):** Resultado da multiplicação $S \times O \times D$. Quanto maior, mais crítica é a ação.
 
 ---
 
 ## Tabela FMEA
 
-| Função do Sistema | Modo de Falha (O que pode dar errado?) | Efeito da Falha (Qual o impacto?) | S | Causa Potencial (Por que aconteceu?) | O | Controles Atuais (Como prevenimos?) | D | NPR | Ações Recomendadas / Mitigação |
+| Função do Sistema | Modo de Falha Potencial | Efeito Potencial da Falha | S | Causa Potencial | O | Controles Atuais / Prevenção | D | RPN | Ações Recomendadas |
 | :--- | :--- | :--- | :---: | :--- | :---: | :--- | :---: | :---: | :--- |
-| **Lembrete Inteligente** | Lembrete de consulta não é enviado ao cliente. | Cliente esquece da consulta; ociosidade do profissional; perda de receita. | **8** | Instabilidade na API de disparos (WhatsApp/SMS) ou falha no CRON job. | **4** | Logs de erro no servidor. | **5** | **160** | Implementar sistema de retentativas (*retry*) e alertas em tempo real (ex: PagerDuty/Slack) para falhas na fila de envios. |
-| **Lembrete Inteligente** | Lembrete é enviado com horário ou data incorreta. | Cliente comparece no horário errado; insatisfação extrema; conflito de agenda. | **8** | Erro de fuso horário (*timezone*) no servidor ou no cadastro do cliente. | **3** | Testes automatizados de formato de data. | **4** | **96** | Normalizar o banco de dados para UTC e tratar o fuso horário no *frontend* com base na localização da clínica. |
-| **Agendamento de Consultas** | Dois clientes conseguem agendar o mesmo horário (Overbooking). | Constrangimento no atendimento; atrasos em cascata na clínica; quebra de confiança. | **9** | Falha de concorrência no banco de dados (falta de trava/lock na tabela). | **2** | Validação simples via código no backend. | **5** | **90** | Implementar transações isoladas no banco de dados (*Database Locks/Transactions*) para garantir exclusividade do horário. |
-| **Interface/Uso** | Profissional autônomo não entende como configurar seus horários disponíveis. | Sistema deixa de ser usado (churn); configuração errada bloqueia agendamentos legítimos. | **6** | Interface complexa, falta de onboarding ou UX ruim. | **5** | Central de ajuda (FAQ) em texto. | **3** | **90** | Criar um assistente passo a passo (*Wizard/Tour guiado*) no primeiro acesso do profissional à plataforma. |
-| **Sincronização** | Cancelamento feito pelo cliente não atualiza a agenda do prestador. | Profissional fica esperando um cliente que não vai; horário fica bloqueado para novos agendamentos. | **7** | Falha na atualização de estado da aplicação em tempo real (WebSockets/Polling). | **3** | Atualização manual da página (Refresh). | **4** | **84** | Implementar mensageria em tempo real e notificações push na tela do prestador de serviço quando houver alterações. |
-| **Segurança/Privacidade** | Vazamento de dados de agendamento e informações do paciente. | Violação da LGPD; processos jurídicos; destruição da reputação da plataforma. | **10** | Falha de autenticação/autorização nas rotas da API. | **1** | Uso de tokens JWT e criptografia básica. | **6** | **60** | Realizar testes de intrusão (PenTests) periódicos e implementar controle de acesso baseado em funções (RBAC). |
+| **Envio de Lembretes** | Lembrete de consulta não é enviado (SMS/WhatsApp/E-mail). | Cliente esquece da consulta; ociosidade do profissional; perda financeira. | **8** | Instabilidade na API de terceiros (ex: Twilio, Evolution API). | **4** | Logs de erro no servidor e monitoramento de status da API. | **3** | **96** | Implementar fila de re-tentativa (*retry queue*) com fallback para outro canal (ex: se WhatsApp falhar, envia SMS). |
+| **Envio de Lembretes** | Lembrete enviado com horário ou data errada. | Cliente comparece no horário errado; insatisfação extrema; confusão na agenda. | **7** | Erro de fuso horário (*timezone*) no servidor ou na conversão de dados. | **3** | Testes unitários de formatação de data/hora. | **4** | **84** | Normalizar todas as datas no banco em UTC e testar exaustivamente a conversão no Front-end e Back-end. |
+| **Agendamento** | Permitir duplo agendamento (*double booking*) no mesmo horário. | Conflito de horários para o profissional; constrangimento com os clientes. | **8** | Falha de concorrência no banco de dados (duas requisições simultâneas). | **2** | Validação de horário livre no Back-end antes de salvar. | **5** | **80** | Adicionar restrição de unicidade (*unique constraint*) composta ou travas de concorrência (*locking*) no banco de dados. |
+| **Interface do Cliente** | Lentidão ou indisponibilidade ao carregar horários disponíveis. | Cliente desiste de agendar; perda de novos contratos/consultas. | **6** | Consultas pesadas no banco de dados sem indexação correta. | **4** | Monitoramento de performance simples. | **3** | **72** | Implementar sistema de cache (ex: Redis) para os horários disponíveis e criar índices nas colunas de data/ID do profissional. |
+| **Segurança / LGPD** | Vazamento de dados cadastrais ou históricos de consultas. | Processos jurídicos; quebra de confiança; violação grave da LGPD. | **10**| Falha de autenticação ou permissão nas rotas da API. | **1** | Uso de tokens JWT e middlewares de autenticação. | **5** | **50** | Realizar testes de penetração (PenTests) automatizados na esteira de CI/CD e mascaramento de dados sensíveis. |
+| **Sincronização** | Agenda do profissional não atualiza em tempo real. | Profissional atende atrasado ou perde a atualização feita pelo cliente de última hora. | **6** | Falha na conexão WebSocket ou pooling de dados travado. | **3** | Atualização manual via botão de "recarregar". | **2** | **36** | Implementar reconexão automática do WebSocket com aviso visual discreto para o usuário caso ele esteja offline. |
 
+---
+
+## Critérios de Pontuação (Escala de 1 a 10)
+
+### Severidade (Impacto)
+* **10-9 (Catastrófico):** Violação legal/LGPD, vazamento de dados, parada total do sistema.
+* **8-7 (Alto):** Duplo agendamento, falha crítica no envio de lembretes (gera prejuízo direto).
+* **6-4 (Moderado):** Lentidão na interface, falhas visuais, inconvenientes contornáveis.
+* **3-1 (Baixo):** Pequenos bugs estéticos que não afetam a operação.
+
+### Ocorrência (Frequência da operação falhar)
+* **10-9 (Quase Certa):** Ocorre constantemente em produção.
+* **8-6 (Frequente):** Falhas que se repetem semanalmente.
+* **5-3 (Ocasional):** Falhas esporádicas (geralmente ligadas a quedas de serviços externos).
+* **2-1 (Remota):** Raramente acontece ou a arquitetura previne de forma robusta.
+
+### Detecção (Complexidade do teste para detectar a falha antes da produção)
+* **10-9 (Quase Impossível):** Só é detectado pelo cliente final em produção.
+* **8-6 (Alta Complexidade):** Exige testes de carga pesados ou simulações complexas de concorrência.
+* **5-3 (Média Complexidade):** Detectável via testes unitários bem estruturados ou em ambiente de homologação.
+* **2-1 (Muito Fácil):** Erros capturados facilmente por linters, compiladores ou testes básicos de sintaxe.
